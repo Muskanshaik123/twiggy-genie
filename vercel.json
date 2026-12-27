@@ -1,0 +1,44 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "twiggy-genie/apps/backend",
+      "framework": "express"
+    },
+    "web": {
+      "root": "twiggy-genie/apps/web",
+      "framework": "nextjs"
+    },
+    "mcp-server": {
+      "root": "twiggy-genie/packages/mcp-server",
+      "framework": "express"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/mcp",
+      "destination": {
+        "service": "mcp-server"
+      }
+    },
+    {
+      "source": "/mcp/(.*)",
+      "destination": {
+        "service": "mcp-server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}
