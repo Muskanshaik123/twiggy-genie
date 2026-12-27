@@ -1,0 +1,15 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:backend":    "npm run dev --workspace=apps/backend",
+    "dev:web":        "npm run dev --workspace=apps/web",
+    "dev:mcp":        "npm run dev --workspace=packages/mcp-server",
+    "build":          "npm run build --workspaces --if-present",
+    "seed":           "npm run seed --workspace=apps/backend",
+    "eval":           "npm run eval --workspace=apps/backend",
+    "eval:all":       "npm run eval:all --workspace=apps/backend"
+  }
+}
